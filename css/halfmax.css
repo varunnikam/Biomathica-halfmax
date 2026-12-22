@@ -1,0 +1,53 @@
+/* Copyright 2026 Biomathica. Licensed under the Apache License, Version 2.0. */
+@font-face{font-family:"DM Sans";font-weight:100 1000;font-display:swap;src:url(../fonts/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:700;font-display:swap;src:url(../fonts/fraunces-700.woff2) format("woff2")}
+:root{--bg:#f6f1e7;--surf:#fffdf8;--surf2:#efe8da;--line:#c9bfae;--field:#857b69;--text:#1f2430;--mute:#545866;--primary:#1e4f91;--on:#fff;--hl:#f6dd7e;--bad:#a8231b;--badbg:#f8e1dc;--warn:#6b4105;--warnbg:#f8ecc8;--grid:rgba(120,104,80,.11)}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a17;--surf:#25221e;--surf2:#2c2924;--line:#575044;--field:#8d8370;--text:#efe8da;--mute:#bdb4a4;--primary:#9cc0f5;--on:#0f1a2b;--hl:#d9b93c;--bad:#f2a097;--badbg:#3a1f1b;--warn:#f1cf7a;--warnbg:#3a3018;--grid:rgba(239,232,218,.05)}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--text);font:16px/1.5 "DM Sans",Arial,sans-serif;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+.top,main,footer{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding-top:22px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font:700 32px/1.1 "Fraunces",Georgia,serif;margin:0;display:flex;align-items:center;gap:10px}
+h1 svg{color:var(--primary)} .dot{fill:var(--hl);stroke:var(--text);stroke-width:1.5}
+h2{font-size:17px;line-height:1.3;margin:0}
+.top p{margin:6px 0 0;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:15px;color:var(--text);background:var(--surf);border:1px solid var(--field);border-radius:8px;padding:7px 13px;min-height:40px;cursor:pointer}
+button:hover{background:var(--surf2)}
+nav button{font-weight:600}
+nav button[aria-selected=true]{background:var(--primary);border-color:var(--primary);color:var(--on)}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:20px;padding-top:20px;align-items:start}
+.input,.output{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btns{display:flex;gap:6px}
+label,legend{font-weight:600}
+.hint{margin:4px 0 8px;font-size:14px;color:var(--mute)}
+textarea,select,input{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--field);border-radius:8px;width:100%;padding:8px 10px}
+textarea{font:14px/1.5 ui-monospace,Consolas,Menlo,monospace;resize:vertical;tab-size:12;white-space:pre;overflow:auto}
+select,input{min-height:42px}
+#samplesBox{margin-top:12px}
+.options{display:grid;gap:12px;margin-top:14px}
+.options .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.options label{display:block;font-size:15px;margin-bottom:4px}
+figure{margin:0;position:relative}
+#plot svg{display:block;max-width:100%}
+figcaption{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tip{position:absolute;pointer-events:none;background:var(--text);color:var(--surf);border-radius:6px;padding:4px 9px;font-size:14px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px))}
+.message{background:var(--badbg);color:var(--bad);border-radius:8px;padding:12px 14px}
+.message.info{background:var(--surf2);color:var(--text)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 14px;margin-top:12px}
+.answer{font-size:18px;margin:16px 0 0}
+.block{margin-top:20px}
+.block>p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:14px;color:var(--mute);font-weight:600}
+tbody th{font-weight:500}
+tbody td{white-space:nowrap}
+.methods{margin-top:22px;background:var(--surf2);border-radius:8px;padding:12px 14px}
+.methods p{margin:8px 0 0}
+footer{padding-top:18px;padding-bottom:30px;color:var(--mute);font-size:14px}
+@media (max-width:860px){main{grid-template-columns:minmax(0,1fr)}nav{width:100%}nav button{flex:1 1 45%}}

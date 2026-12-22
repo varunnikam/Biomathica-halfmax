@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>Halfmax: curve fitting and basic stats for the lab</title>
+<meta name="description" content="Free, open-source standard curves, enzyme kinetics, IC50 and basic statistics. Runs in your browser; your data never leaves your computer.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/halfmax.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1><svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><path d="M2 25C16 25 16 3 38 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="14.5" r="4.5" class="dot"/></svg>Halfmax</h1>
+    <p>Curve fitting and basic stats for the lab. Your data stays in this browser tab.</p>
+  </div>
+  <nav role="tablist" aria-label="Choose an analysis" id="tabs">
+    <button role="tab" id="tab-standard" aria-controls="work">Standard curve</button>
+    <button role="tab" id="tab-kinetics" aria-controls="work">Enzyme kinetics</button>
+    <button role="tab" id="tab-dose" aria-controls="work">IC50 / EC50</button>
+    <button role="tab" id="tab-stats" aria-controls="work">Compare groups</button>
+  </nav>
+</header>
+<main id="work" role="tabpanel">
+  <section class="input" aria-label="Your data">
+    <div class="row"><label for="data" id="dataLabel">Your data</label><span class="btns"><button type="button" id="example">Load example</button><button type="button" id="clear">Clear</button></span></div>
+    <p class="hint" id="dataHint"></p>
+    <textarea id="data" spellcheck="false" autocomplete="off" rows="12" aria-describedby="dataHint readAs"></textarea>
+    <p class="hint" id="readAs" role="status"></p>
+    <div id="samplesBox">
+      <label for="samples">Your samples (optional)</label>
+      <p class="hint" id="samplesHint">One per line: name, dilution factor (1 if not diluted), then the readings.</p>
+      <textarea id="samples" spellcheck="false" autocomplete="off" rows="5" aria-describedby="samplesHint"></textarea>
+    </div>
+    <div id="options" class="options"></div>
+  </section>
+  <section class="output" aria-label="Results">
+    <div id="message" class="message" role="alert" hidden></div>
+    <div id="results">
+      <figure><div id="plot"></div><div id="tip" class="tip" hidden></div>
+        <figcaption><button type="button" id="savePng">Save figure (PNG)</button><button type="button" id="saveSvg">Save figure (SVG)</button><button type="button" id="saveCsv">Save results (CSV)</button></figcaption></figure>
+      <div id="notes"></div>
+      <div id="tables"></div>
+      <div class="methods"><div class="row"><h2>Text for your methods section</h2><button type="button" id="copy">Copy</button></div><p id="methods"></p></div>
+    </div>
+  </section>
+</main>
+<footer><p>For research and teaching, not for clinical decisions. Check important results with a second method. Open source under the Apache License 2.0. A Biomathica project.</p></footer>
+<noscript><p>Halfmax needs JavaScript to do its calculations.</p></noscript>
+<script src="js/stats.js"></script><script src="js/parse.js"></script><script src="js/plot.js"></script><script src="js/app.js"></script>
+</body>
+</html>
